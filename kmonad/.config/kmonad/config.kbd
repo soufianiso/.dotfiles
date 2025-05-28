@@ -7,15 +7,15 @@
   allow-cmd true
 )
 (defalias
-	 ctl_f (tap-hold-next-release 150 f lctl)
+	 ctl_f (tap-hold-next-release 300 f lctl)
 	 ctl_caps (tap-next-release esc lctl)
-	 rmet_d (tap-hold-next-release 150 d lmet)
-	 sft_a (tap-hold-next-release 150 a lsft)
-	 ctl_j (tap-hold-next-release 150 j rctl)
-	 lmet_k (tap-hold-next-release 150 k lmet)
-	 sft_; (tap-hold-next-release 150 ; rsft)
-	 symbols_s (tap-hold-next 150 s (layer-toggle rsymbols) )
-	 symbols_l (tap-hold-next 150 l (layer-toggle lsymbols) )
+	 rmet_d (tap-hold-next-release 300 d lmet)
+	 sft_a (tap-hold-next-release 300 a lsft)
+	 ctl_j (tap-hold-next-release 300 j rctl)
+	 lmet_k (tap-hold-next-release 300 k lmet)
+	 sft_; (tap-hold-next-release 300 ; rsft)
+	 symbols_s (tap-hold-next 300 s (layer-toggle rsymbols) )
+	 symbols_l (tap-hold-next 300 l (layer-toggle lsymbols) )
 	 tmux C-b
 	 sleep M-S-. 
 
@@ -44,9 +44,9 @@
 (deflayer rsymbols
   _  
   _    _    _    _    _    _    _    _    _    _    _   _   _
-  _    _    _    _    _    _    _    {    }    _	_	_   _ 
-  _ _    _    _    _    _    _    _    \(    \)     _	_	_
-  _ _    _    _    _    _    _    _    [    ]    _ _
+  _    _    _    _    _    _    '   {    }    _	_	_   _ 
+  _ _    _    _    _    _    _    "    \(    \)     _	_	_
+  _ _    _    _    _    _    _    |    [    ]    _ _
        _   _           _            _  _
    )
 

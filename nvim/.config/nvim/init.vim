@@ -1,6 +1,11 @@
 call plug#begin()
+Plug 'mfussenegger/nvim-dap',
+Plug 'rcarriga/nvim-dap-ui',
+Plug 'theHamsta/nvim-dap-virtual-text',
+Plug 'stevearc/oil.nvim',
+Plug 'echasnovski/mini.surround',
+Plug 'lewis6991/gitsigns.nvim',
 Plug 'psliwka/vim-smoothie',
-Plug 'kdheepak/lazygit.nvim'
 Plug 'j-hui/fidget.nvim',
 Plug 'folke/zen-mode.nvim',
 Plug 'nvim-telescope/telescope.nvim'  
@@ -34,11 +39,10 @@ Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-surround'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-commentary'
-Plug 'tpope/vim-sleuth'
+" Plug 'tpope/vim-sleuth'
 Plug 'nvim-lua/plenary.nvim'
 Plug 'sonph/onehalf'
 call plug#end()
-
 " Some Settings:
 
 set number
@@ -58,22 +62,22 @@ map      <leader>" ysiw"<CR>
 map      <leader>) ysiw)<CR>
 map <c-f> <Nop>
 map      <leader>} ysiw}<CR>
+map      <leader>lp <cmd>LspStop<CR>
+map      <leader>ls <cmd>LspStart<CR>
 nnoremap <leader>q :q!<CR>
 nnoremap <leader>w :w<CR>
-nnoremap <c-w> <cmd>vsplit<CR>
 nnoremap <leader>h <cmd>noh<CR>
 noremap <leader>o o<Esc>
 nnoremap <leader>O O<Esc>
-nnoremap <silent> <leader>g :LazyGit<CR>
 nnoremap <silent> <C-D> <cmd>call smoothie#do("\<C-D>zz^") <CR>
 nnoremap <silent> <C-u> <cmd>call smoothie#do("\<C-u>zz^") <CR>
 vnoremap <silent> <C-D> <cmd>call smoothie#do("\<C-D>zz^") <CR>
 vnoremap <silent> <C-u> <cmd>call smoothie#do("\<C-u>zz^") <CR>
 let g:smoothie_enabled = 1
-nmap <silent> <c-k> :wincmd k<CR>
-nmap <silent> <c-j> :wincmd j<CR>
-nmap <silent> <c-h> :wincmd h<CR>
-nmap <silent> <c-l> :wincmd l<CR>
+" nmap <silent> <c-k> :wincmd k<CR>
+" nmap <silent> <c-j> :wincmd j<CR>
+" nmap <silent> <c-h> :wincmd h<CR>
+" nmap <silent> <c-l> :wincmd l<CR>
 
 " nnoremap <silent> <C-d> :call smoothie#do("\<C-D>zz0")<CR>
 " nnoremap <silent> <C-f> :call smoothie#do("\<C-f>zz0")<CR>
@@ -82,7 +86,18 @@ nnoremap <silent> <C-p> :Telescope git_files<CR>
 " Some Mappings:
 
 " LUA CONFIG
+
 lua << END
+
+vim.keymap.set('n', '<leader>cn', ':cnext<CR>zz', { noremap = false, silent = false })
+vim.keymap.set('n', '<leader>cp', ':cprevious<CR>zz', { noremap = false, silent = false })
+vim.keymap.set('n', '<leader>cc', ':cclose<CR>', { noremap = false, silent = false })
+vim.keymap.set('n', '<leader>cd', ':cdo ', { noremap = true, silent = false })
+vim.keymap.set('n', '<leader>gw',":lua require('telescope').extensions.git_worktree.git_worktrees()<CR>" , silent)
+vim.keymap.set('n', '<leader>gc',":lua require('telescope').extensions.git_worktree.create_git_worktree()<CR>" , silent)
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+vim.keymap.set("n","<leader>gp",":Gitsigns preview_hunk<CR>")
+vim.keymap.set("n","<leader>gs",":Git<CR>", silent)
 vim.o.textwidth = 80
 vim.o.wrap = true
 vim.wo.signcolumn = 'yes'
@@ -91,7 +106,32 @@ vim.g.gruvbox_telescope = false
 vim.g.gruvbox_flat_style = "hard"
 vim.g.gruvbox_italic_comments = false
 vim.g.gruvbox_italic_keywords = false
+vim.g.gruvbox_italic_keywords = false
 vim.cmd[[colorscheme gruvbox-flat]]
+
+-- dap
+-- gitsigns
+require('gitsigns').setup()
+require('mini.surround').setup()
+require("oil").setup({
+  delete_to_trash = true,
+  keymaps = {
+    ["g?"] = { "actions.show_help", mode = "n" },
+    ["<CR>"] = "actions.select",
+    ["<C-s>"] = { "actions.select", opts = { vertical = true } },
+    ["<C-p>"] = false,
+    ["<C-c>"] = { "actions.close", mode = "n" },
+    ["<C-l>"] = "actions.refresh",
+    ["-"] = { "actions.parent", mode = "n" },
+    ["_"] = { "actions.open_cwd", mode = "n" },
+    ["`"] = { "actions.cd", mode = "n" },
+    ["~"] = { "actions.cd", opts = { scope = "tab" }, mode = "n" },
+    ["gs"] = { "actions.change_sort", mode = "n" },
+    ["gx"] = "actions.open_external",
+    ["g."] = { "actions.toggle_hidden", mode = "n" },
+    ["g\\"] = { "actions.toggle_trash", mode = "n" },
+  },
+})
 -- LuaLine Plugin:
 require('lualine').setup {
   options = {
@@ -139,7 +179,7 @@ end)
 -- [Mason configuration]
 require('mason').setup({})
 require('mason-lspconfig').setup({
-  ensure_installed = {'tsserver', 'rust_analyzer'},
+  ensure_installed = {'rust_analyzer'},
   handlers = {
     lsp_zero.default_setup,
     lua_ls = function()
@@ -164,9 +204,6 @@ cmp.setup({
 		},
 		-- Ctrl+Space to trigger completion menu
 		['<C-Space>'] = cmp.mapping.complete(),
-		-- Navigate between snippet placeholder
-		['<C-f>'] = cmp_action.luasnip_jump_forward(),
-		['<C-b>'] = cmp_action.luasnip_jump_backward(),
 		-- Scroll up and down in the completion documentation
 		['<C-u>'] = cmp.mapping.scroll_docs(-4),
 		['<C-d>'] = cmp.mapping.scroll_docs(4),
@@ -184,12 +221,12 @@ cmp.setup({
 -- [treesitter Configuration]
 
 require'nvim-treesitter.configs'.setup {
-  -- A list of parser names, or "all" (the five listed parsers should always be installed)
+	-- A list of parser names, or "all" (the five listed parsers should always be installed)
 	ensure_installed = {"bash","rust" ,"go", "python", "c", "lua", "vim", "vimdoc", "query" },
 	sync_install = false,
-	 auto_install = true,
-	 indent = { enable = true},
-	 ignore_install = { "javascript" },
+	auto_install = true,
+	indent = { enable = false},
+	ignore_install = { "javascript" },
 	incremental_selection = {
 		enable = true,
 		keymaps = {
@@ -200,63 +237,77 @@ require'nvim-treesitter.configs'.setup {
 		},
 	},
 
-    highlight = {
-        enable = true
-        },
+	highlight = {
+		enable = true
+	},
 
-  textobjects = {
-    select = {
-      enable = true,
-      lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
-      keymaps = {
-            ["aa"] = { query = "@parameter.outer", desc = "Select outer part of a parameter/argument" },
-            ["ia"] = { query = "@parameter.inner", desc = "Select inner part of a parameter/argument" },
+	textobjects = {
+		select = {
+			enable = true,
+			lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
+			keymaps = {
+				["aa"] = { query = "@parameter.outer", desc = "Select outer part of a parameter/argument" },
+				["ia"] = { query = "@parameter.inner", desc = "Select inner part of a parameter/argument" },
 
-            ["ai"] = { query = "@conditional.outer", desc = "Select outer part of a conditional" },
-            ["ii"] = { query = "@conditional.inner", desc = "Select inner part of a conditional" },
+				["re"] = { query = "@assignment.rhs", desc = "" },
+				["le"] = { query = "@assignment.lhs", desc = "" },
 
-            ["ao"] = { query = "@loop.outer", desc = "Select outer part of a loop" },
-            ["io"] = { query = "@loop.inner", desc = "Select inner part of a loop" },
+				["ia"] = { query = "@parameter.inner", desc = "Select inner part of a parameter/argument" },
 
-            ["af"] = { query = "@function.outer", desc = "Select outer part of a method/function definition" },
-            ["if"] = { query = "@function.inner", desc = "Select inner part of a method/function definition" },
+				["ai"] = { query = "@conditional.outer", desc = "Select outer part of a conditional" },
+				["ii"] = { query = "@conditional.inner", desc = "Select inner part of a conditional" },
 
-            ["ac"] = { query = "@class.outer", desc = "Select outer part of a class" },
-            ["ic"] = { query = "@class.inner", desc = "Select inner part of a class" },-- You can use the capture groups defined in textobjects.scm
-	    ["as"] = { query = "@scope", query_group = "locals", desc = "Select language scope" },
-     
-		
-      },
-		
-    },
-    move = {
-      enable = true,
-      set_jumps = true, -- whether to set jumps in the jumplist
-      goto_next_start = {
-        [''] = '@class.outer',
-        [''] = '@function.outer',
-      },
-      goto_next_end = {
-	['m'] = '@function.outer',
-        ['t'] = '@class.outer',
-      },
-      goto_previous_start = {
-	['M'] = '@function.outer',
-        ['T'] = '@class.outer',
-      },
-      goto_previous_end = {
-        [''] = '@class.outer',
-        [''] = '@function.outer',
-      },
-      goto_next = {
-        [']i'] = "@conditional.inner",
-      },
-      goto_previous = {
-        ['[i'] = "@conditional.inner",
-      }
-    },
-    
-  },
+				["ao"] = { query = "@loop.outer", desc = "Select outer part of a loop" },
+				["io"] = { query = "@loop.inner", desc = "Select inner part of a loop" },
+
+				["af"] = { query = "@function.outer", desc = "Select outer part of a method/function definition" },
+				["if"] = { query = "@function.inner", desc = "Select inner part of a method/function definition" },
+
+				["ac"] = { query = "@class.outer", desc = "Select outer part of a class" },
+				["ic"] = { query = "@class.inner", desc = "Select inner part of a class" },-- You can use the capture groups defined in textobjects.scm
+				["as"] = { query = "@scope", query_group = "locals", desc = "Select language scope" },
+
+
+			},
+
+		},
+		swap = {
+			enable = true,
+			swap_next = {
+				["<leader>spl"] = "@parameter.inner",
+				["<leader>sfj"] = "@function.outer",
+				["<leader>scj"] = "@class.outer",
+			},
+			swap_previous = {
+				["<leader>sph"] = "@parameter.inner",
+				["<leader>sfk"] = "@function.outer",
+				["<leader>sck"] = "@class.outer",
+			},
+
+		},
+		move = {
+			enable = true,
+			set_jumps = true, -- whether to set jumps in the jumplist
+
+			goto_next_start = {
+				["]p"] = "@parameter.inner",
+				["]a"] = "@assignment.inner",
+				["]f"] = "@function.outer",
+				["]c"] = "@class.outer",
+				["]i"] = "@conditional.outer",
+				["]o"] = "@loop.outer",
+			},
+			goto_previous_start = {
+				["[p"] = "@parameter.inner",
+				["[a"] = "@assignment.inner",
+				["[f"] = "@function.outer",
+				["[c"] = "@class.outer",
+				["[i"] = "@conditional.outer",
+				["[o"] = "@loop.outer",
+			},
+
+		},
+	},
 }
 local ts_repeat_move = require("nvim-treesitter.textobjects.repeatable_move")
 
@@ -286,7 +337,6 @@ vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("n", "<leader>i", ":PlugInstall<CR>", {silent=true})
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
 vim.keymap.set("n", "<leader><leader>", function() vim.cmd("so%") end)
 vim.keymap.set("n", "<leader>S", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
@@ -307,29 +357,27 @@ local ui = require("harpoon.ui")
 	vim.keymap.set("n", "<leader>6" , function() ui.nav_file(6) end)
 
 -- worktree Configuration--
-vim.keymap.set('n', '<leader>gw',":lua require('telescope').extensions.git_worktree.git_worktrees()<cr>" , {})
-vim.keymap.set('n', '<leader>gc',":lua require('telescope').extensions.git_worktree.create_git_worktree()<cr>" , {})
+
+
+
 
 
 require("telescope").load_extension('fzf')
-require("telescope").load_extension('harpoon')
 require("telescope").load_extension("git_worktree")
-require('telescope').setup{
-  defaults = {
-    layout_strategy = 'horizontal',
-    layout_config = {
-      prompt_position = 'top',
-      horizontal = {
-        results_width = 1,  -- Adjust this value as needed
-      },
-      height = 0.8,  -- Adjust this value as needed
-      width = 0.8,   -- Adjust this value as needed
-      preview_cutoff = 120,
-    },
-    sorting_strategy = 'ascending',
-  }
-}
-
+require('telescope').setup{ 
+	defaults = {
+		layout_strategy = 'horizontal',
+		layout_config = {
+		  prompt_position = 'top',
+		  horizontal = {
+			results_width = 1,  -- Adjust this value as needed
+		  },
+		  height = 0.8,  -- Adjust this value as needed
+		  width = 0.8,   -- Adjust this value as needed
+		  preview_cutoff = 120,
+		},
+		sorting_strategy = 'ascending',
+}}
 
 
 local builtin = require('telescope.builtin')

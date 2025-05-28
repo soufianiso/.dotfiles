@@ -13,7 +13,7 @@ set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango: RobotoMono Nerd SemiBold 9
+font pango: JetBrains  Regular 11
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
@@ -168,12 +168,12 @@ mode "resize" {
         bindsym $mod+r mode "default"
 }
 
-# bindsym $mod+r mode "resize"
+bindsym $mod+i mode "resize"
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
-gaps inner 3
-gaps outer 3
+# gaps inner 3
+# gaps outer 3
 
 set $bg-color 	         #000000
 set $inactive-bg-color   #000000
@@ -193,7 +193,7 @@ client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color
 bar {
 		modifier none
                 status_command i3status
-		position bottom
+		position top
                 separator_symbol  |
 		colors {
                         statusline $text-color      
@@ -213,8 +213,8 @@ new_window 1pixel
 hide_edge_borders smart
 bindsym $mod+shift+x exec i3lock
 # Sreen brightness controls
-bindsym XF86MonBrightnessUp exec light -A 5 
-bindsym XF86MonBrightnessDown exec light -U 5
+bindsym XF86MonBrightnessUp exec light -A 3 
+bindsym XF86MonBrightnessDown exec light -U 3
 assign [class="Spotify"] $ws4
 assign [class="TelegramDesktop"] $ws3
 assign [class="mpv"] $ws4
@@ -237,8 +237,8 @@ bindsym XF86AudioPrev exec playerctl previous
 bindsym $mod+z exec togglemouse 
 bindsym $mod+Shift+b exec xx.sh 
 
-exec --no-startup-id  /home/soufiane/.config/bin/wallpaper  calm
-exec --no-startup-id "firefox --new-window http://server.lan"
+exec --no-startup-id  /home/soufiane/.config/bin/wallpaper anime
+exec --no-startup-id  fcitx5  
 exec alacritty &
 # exec nitrogen  --restore & 
 exec_always --no-startup-id picom &

@@ -28,6 +28,7 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
   fi
   eval $(thefuck --alias)
 # some more ls aliases
+  alias pbpaste='xclip -selection clipboard -o'
     alias ll='ls -alF'
     alias v='nvim'
     alias t='tmux-s'
