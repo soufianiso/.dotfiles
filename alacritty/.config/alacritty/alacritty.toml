@@ -22,16 +22,17 @@
 
 opacity = 1 
 blur = true
-padding.x = 40 
-padding.y = 0 
+padding.x = 15 
+padding.y = 5
 
 decorations = "Full"
 decorations_theme_variant = "Dark" # "Dark"
 
 [font]
 
-normal = { family = "JetBrains mono nl", style = "light" }
+normal = { family = "JetBrains Mono ", style = "light" }
 size = 13 
+
 
 # Tip: for inspiration, look for values in the source code files of your favorite VS Code themes, and use the color picker in
 # Google to test colors before setting a value, or simply using an editor such as VS Code where colors are displayed in a 

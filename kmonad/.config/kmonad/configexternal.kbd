@@ -27,7 +27,7 @@
 
   esc  
   1    2    3    4    5    6    7    8    9    0    -   =   bspc
-  q    w    e    r    t    y    u    i    o    p	[	]   enter 
+  q    w    e    r    t    y    u    i    o    p	[	]	enter 
   caps a    s    d    f    g    h    j    k    l    ;	'	\
   lsft z    x    c    v    b    n    m    ,    .    / rsft
        lmet   lalt           spc            ralt  sys
@@ -37,7 +37,7 @@
 
   @sleep 
   1    2    3    4    5    6    7    8    9    0    -   =   _
-  q    w    e    r    t    y    u    i    o    p	[	]   _   
+  q    w    e    r    t    y    u    i    o    p	[	]	_   
  @ctl_caps	@sft_a    @symbols_s  @rmet_d    @ctl_f    g   h   @ctl_j  @lmet_k  @symbols_l   @sft_;   '   \
   sys  z    x    c    v    b    n    m    ,    .    / 	sys
 	  lalt  bspc          spc          enter    _ 
@@ -45,7 +45,7 @@
 (deflayer rsymbols
   _  
   _    _    _    _    _    _    _    _    _    _    _   _   _
-  _    _    _    _    _    _    '   {    }    _	_	_   _ 
+  _    _    _    _    _    _    '   {    }    _	_	_	_ 
   _ _    _    _    _    _    _    "    \(    \)     _	_	_
   _ _    _    _    _    _    _    |    [    ]    _ _
        _   _           _            _  _
@@ -54,8 +54,8 @@
 (deflayer lsymbols
   _  
   _    _    _    _    _    _    _    _    _    _    _   _   _
-  !    @    #    $    _    _    _    \(    \)    _	_	_   _ 
+  !    @    #    $    _    _    _    \(    \)    _	_	_	_ 
   _ %    ^    &    *    _    _    _    {    }    _	_	_
   _ _    _    _    _    _    _    _    [    ]    _ _
        _   _           _            _  _
-)	
+)

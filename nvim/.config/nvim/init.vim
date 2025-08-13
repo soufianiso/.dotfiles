@@ -1,9 +1,9 @@
 call plug#begin()
 Plug 'mfussenegger/nvim-dap',
+Plug 'MeanderingProgrammer/render-markdown.nvim'
 Plug 'rcarriga/nvim-dap-ui',
 Plug 'theHamsta/nvim-dap-virtual-text',
 Plug 'stevearc/oil.nvim',
-Plug 'echasnovski/mini.surround',
 Plug 'lewis6991/gitsigns.nvim',
 Plug 'psliwka/vim-smoothie',
 Plug 'j-hui/fidget.nvim',
@@ -83,6 +83,7 @@ let g:smoothie_enabled = 1
 " nnoremap <silent> <C-f> :call smoothie#do("\<C-f>zz0")<CR>
 " colorscheme catppuccin-mocha " catppuccin-latte, catppuccin-frappe, catppuccin-macchiato, catppuccin-mocha
 nnoremap <silent> <C-p> :Telescope git_files<CR>
+nnoremap <silent> <leader>e :Telescope diagnostics<CR>
 " Some Mappings:
 
 " LUA CONFIG
@@ -111,8 +112,12 @@ vim.cmd[[colorscheme gruvbox-flat]]
 
 -- dap
 -- gitsigns
+
+require('render-markdown').setup({
+ enabled = true,
+    render_modes = {'n', 'c', 't', 'v' },
+})
 require('gitsigns').setup()
-require('mini.surround').setup()
 require("oil").setup({
   delete_to_trash = true,
   keymaps = {
@@ -163,7 +168,25 @@ require("fidget").setup {
 
 -- [LSP Configuration]
 local lsp_zero = require('lsp-zero')
-lsp_zero.on_attach(function(client, bufnr)
+	lsp_zero.on_attach(function(client, bufnr)
+vim.diagnostic.config({
+  virtual_text = {
+    format = function(diagnostic)
+      local severity_names = {
+        [vim.diagnostic.severity.ERROR] = "Error",
+        [vim.diagnostic.severity.WARN]  = "Warning",
+        [vim.diagnostic.severity.INFO]  = "Info",
+        [vim.diagnostic.severity.HINT]  = "Hint",
+      }
+      return string.format("%s: %s", severity_names[diagnostic.severity], diagnostic.message)
+    end,
+    spacing = 2,
+  },
+  float = {
+    source = "always",
+  },
+  severity_sort = true,
+})
   local opts = {buffer = bufnr, remap = false}
   vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
   vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
