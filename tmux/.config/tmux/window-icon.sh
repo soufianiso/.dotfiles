@@ -24,7 +24,7 @@ case "$cmd" in
     zsh|bash|fish)
         printf ""  # Shell icon
         ;;
-    *)
-        printf ""  # Default terminal icon
+    go|npm|python|make)
+        printf "󱓞"  # Default terminal icon
         ;;
 esac

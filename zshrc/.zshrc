@@ -39,6 +39,7 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
     alias animes='ani-cli'
     alias tt='z -ls | fzf'
     alias l='ls -CF'
+    alias x='startx'
     alias mpv='mpv --force-window'
     alias http='http --verbose'
     alias mouse='xinput set-prop 12 "Device Enabled" 0'
@@ -46,6 +47,7 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 # function run_fzf() {
 # 	fzf
 # }
+autoload -U compinit && compinit
 [ -f /usr/share/fzf/key-bindings.zsh ] && source /usr/share/fzf/key-bindings.zsh
 [ -f /usr/share/fzf/completion.zsh ] && source /usr/share/fzf/completion.zsh
 
@@ -97,3 +99,10 @@ export PATH
 export UID=$(id -u) 
 export GID=$(id -g)
 
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+
+
+# opencode
+export PATH=/home/soufiane/.opencode/bin:$PATH
+export YDOTOOL_SOCKET=/tmp/.ydotool_socket
