@@ -859,7 +859,13 @@ local builtin = require('telescope.builtin')
 end)
 
 
-
-
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'sql',
+  callback = function(ev)
+    vim.keymap.set('x', '<leader>br', ':DB<CR>', { buffer = ev.buf, desc = 'Run selected SQL' })
+    vim.keymap.set('n', '<leader>br', 'vip:DB<CR>', { buffer = ev.buf, desc = 'Run SQL paragraph' })
+  end,
+})
+vim.env.SQLCMDMAXVARTYPEWIDTH = '20'
 
 END

@@ -34,10 +34,10 @@ exec xrandr --output LVDS --brightness 1 --gamma 1.0:0.95:0.8
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume exec "pactl set-sink-volume @DEFAULT_SINK@ +5%"
-bindsym XF86AudioLowerVolume exec "pactl set-sink-volume @DEFAULT_SINK@ -5%"
 
-bindsym XF86AudioMute exec "amixer -q sset Master,0 toggle"
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
 # Use Mouse+$mod to drag floating windows to their wanted position
@@ -280,6 +280,4 @@ bindsym $mod+s exec /usr/bin/opener $ws4 spotify-launcher
 
 # Nerd-dictation voice typing
 # F12 to start, F12 again to stop (toggle)
-bindsym F12 exec --no-startup-id nerd-dictation begin --vosk-model-dir ~/.local/share/vosk-models/vosk-model-small-en-us-0.15 --output SIMULATE_INPUT --simulate-input-tool XDOTOOL || nerd-dictation end
 # Shift+F12 to cancel
-bindsym Shift+F12 exec --no-startup-id nerd-dictation end
